@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Task Manager</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#050816,#0f172a,#1e1b4b);
+      min-height:100vh;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      backdrop-filter:blur(15px);
+      background:rgba(255,255,255,0.05);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      z-index:100;
+    }
+
+    nav h1{
+      color:#a855f7;
+      text-shadow:0 0 15px #9333ea;
+    }
+
+    .toggle-btn{
+      background:#9333ea;
+      border:none;
+      padding:10px 18px;
+      color:white;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .toggle-btn:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 20px #9333ea;
+    }
+
+    /* HERO */
+
+    .hero{
+      text-align:center;
+      padding:60px 20px;
+      animation:fadeIn 1s ease;
+    }
+
+    .hero h2{
+      font-size:42px;
+      margin-bottom:15px;
+      background:linear-gradient(to right,#c084fc,#60a5fa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      font-size:18px;
+    }
+
+    /* CONTAINER */
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1fr 2fr;
+      gap:25px;
+      padding-bottom:50px;
+    }
+
+    /* GLASS CARD */
+
+    .glass{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      backdrop-filter:blur(12px);
+      padding:25px;
+      box-shadow:0 0 20px rgba(168,85,247,0.2);
+    }
+
+    /* FORM */
+
+    .form-section h3{
+      margin-bottom:20px;
+      color:#c084fc;
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:14px;
+      margin-bottom:15px;
+      border:none;
+      border-radius:12px;
+      background:rgba(255,255,255,0.08);
+      color:white;
+      outline:none;
+    }
+
+    input::placeholder,
+    textarea::placeholder{
+      color:#cbd5e1;
+    }
+
+    .add-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(to right,#9333ea,#3b82f6);
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .add-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 0 25px #9333ea;
+    }
+
+    /* DASHBOARD */
+
+    .dashboard{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:15px;
+      margin-bottom:25px;
+    }
+
+    .card{
+      padding:20px;
+      text-align:center;
+      border-radius:15px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 20px #9333ea;
+    }
+
+    .card h2{
+      color:#a855f7;
+      margin-bottom:8px;
+    }
+
+    /* SEARCH */
+
+    .search-box{
+      margin-bottom:20px;
+    }
+
+    /* TASKS */
+
+    .tasks{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .task{
+      background:rgba(255,255,255,0.06);
+      padding:20px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.3s;
+      animation:fadeIn 0.5s ease;
+    }
+
+    .task:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 20px rgba(168,85,247,0.5);
+    }
+
+    .task-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+    }
+
+    .priority{
+      padding:5px 12px;
+      border-radius:20px;
+      font-size:13px;
+      font-weight:bold;
+    }
+
+    .high{
+      background:#ef4444;
+    }
+
+    .medium{
+      background:#f59e0b;
+    }
+
+    .low{
+      background:#10b981;
+    }
+
+    .completed{
+      text-decoration:line-through;
+      opacity:0.6;
+    }
+
+    .task-buttons{
+      margin-top:15px;
+      display:flex;
+      gap:10px;
+    }
+
+    .task-buttons button{
+      padding:10px 14px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      color:white;
+      transition:0.3s;
+    }
+
+    .complete-btn{
+      background:#10b981;
+    }
+
+    .edit-btn{
+      background:#3b82f6;
+    }
+
+    .delete-btn{
+      background:#ef4444;
+    }
+
+    .task-buttons button:hover{
+      transform:scale(1.05);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      .dashboard{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:500px){
+      .dashboard{
+        grid-template-columns:1fr;
+      }
+
+      .hero h2{
+        font-size:30px;
+      }
+    }
+
+    /* DARK MODE */
+
+    .light-mode{
+      background:#f1f5f9;
+      color:black;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <h1>Student Task Manager</h1>
+    <button class="toggle-btn" onclick="toggleMode()">Toggle Mode</button>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <h2>Manage Your Tasks Efficiently</h2>
+    <p>Stay productive and organized every day ✨</p>
+  </section>
+
+  <!-- MAIN CONTAINER -->
+
+  <div class="container">
+
+    <!-- FORM SECTION -->
+
+    <div class="glass form-section">
+
+      <h3>Add New Task</h3>
+
+      <input type="text" id="title" placeholder="Task Title">
+
+      <textarea id="description" rows="4" placeholder="Task Description"></textarea>
+
+      <select id="priority">
+        <option value="High">High Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="Low">Low Priority</option>
+      </select>
+
+      <input type="date" id="date">
+
+      <button class="add-btn" onclick="addTask()">Add Task</button>
+
+    </div>
+
+    <!-- TASK SECTION -->
+
+    <div>
+
+      <!-- DASHBOARD -->
+
+      <div class="dashboard">
+
+        <div class="card">
+          <h2 id="total">0</h2>
+          <p>Total Tasks</p>
+        </div>
+
+        <div class="card">
+          <h2 id="completed">0</h2>
+          <p>Completed</p>
+        </div>
+
+        <div class="card">
+          <h2 id="pending">0</h2>
+          <p>Pending</p>
+        </div>
+
+        <div class="card">
+          <h2 id="progress">0%</h2>
+          <p>Progress</p>
+        </div>
+
+      </div>
+
+      <!-- SEARCH -->
+
+      <div class="search-box">
+        <input type="text" id="search" placeholder="Search Tasks..." onkeyup="displayTasks()">
+      </div>
+
+      <!-- TASK LIST -->
+
+      <div class="tasks" id="taskList"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function saveTasks(){
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function addTask(){
+
+      let title = document.getElementById("title").value;
+      let description = document.getElementById("description").value;
+      let priority = document.getElementById("priority").value;
+      let date = document.getElementById("date").value;
+
+      if(title === ""){
+        alert("Please enter task title");
+        return;
+      }
+
+      tasks.push({
+        title,
+        description,
+        priority,
+        date,
+        completed:false
+      });
+
+      saveTasks();
+      displayTasks();
+
+      document.getElementById("title").value="";
+      document.getElementById("description").value="";
+      document.getElementById("date").value="";
+    }
+
+    function displayTasks(){
+
+      let taskList = document.getElementById("taskList");
+      let search = document.getElementById("search").value.toLowerCase();
+
+      taskList.innerHTML="";
+
+      tasks.filter(task =>
+        task.title.toLowerCase().includes(search)
+      ).forEach((task,index)=>{
+
+        let priorityClass = task.priority.toLowerCase();
+
+        taskList.innerHTML += `
+          <div class="task ${task.completed ? 'completed' : ''}">
+            
+            <div class="task-top">
+              <h3>${task.title}</h3>
+              <span class="priority ${priorityClass}">
+                ${task.priority}
+              </span>
+            </div>
+
+            <p>${task.description}</p>
+
+            <br>
+
+            <small>Due Date: ${task.date}</small>
+
+            <div class="task-buttons">
+
+              <button class="complete-btn"
+              onclick="toggleComplete(${index})">
+              ${task.completed ? 'Undo' : 'Complete'}
+              </button>
+
+              <button class="delete-btn"
+              onclick="deleteTask(${index})">
+              Delete
+              </button>
+
+            </div>
+
+          </div>
+        `;
+      });
+
+      updateDashboard();
+    }
+
+    function toggleComplete(index){
+      tasks[index].completed = !tasks[index].completed;
+      saveTasks();
+      displayTasks();
+    }
+
+    function deleteTask(index){
+      tasks.splice(index,1);
+      saveTasks();
+      displayTasks();
+    }
+
+    function updateDashboard(){
+
+      let total = tasks.length;
+      let completed = tasks.filter(t => t.completed).length;
+      let pending = total - completed;
+      let progress = total === 0 ? 0 :
+      Math.round((completed/total)*100);
+
+      document.getElementById("total").innerText = total;
+      document.getElementById("completed").innerText = completed;
+      document.getElementById("pending").innerText = pending;
+      document.getElementById("progress").innerText = progress + "%";
+    }
+
+    function toggleMode(){
+      document.body.classList.toggle("light-mode");
+    }
+
+    displayTasks();
+
+  </script>
+
+</body>
+</html>
